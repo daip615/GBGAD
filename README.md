@@ -41,7 +41,7 @@ Use Python 3.10 or a compatible environment with NumPy, SciPy, scikit-learn and 
 python -m pip install -r requirements-experiments.txt
 ```
 
-RQ2 loads KNN and LUNAR from PyOD, so the separate LUNAR repository is not required. PyOD 3.3.0 is the version recorded in the saved RQ2 manifest. Install a PyTorch build appropriate for the target CPU/GPU.
+RQ2 loads KNN and LUNAR from PyOD, so the separate LUNAR repository is not required.  Install a PyTorch build appropriate for the target CPU/GPU.
 
 For UniCAD, install `requirements-unicad.txt` and supply the original UniCAD source directory using `--unicad-root`, following `docs/noise.md`. Third-party UniCAD source is not bundled. Obtain it from the [official UniCAD repository](https://github.com/BabelTower/UniCAD), for example with `git clone https://github.com/BabelTower/UniCAD.git external/UniCAD`, and pass `--unicad-root external/UniCAD`.
 
