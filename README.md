@@ -1,6 +1,6 @@
 # GBGAD: Unsupervised anomaly detection via latent-space granular-ball graph learning
 
-The implementation is in the [GBGAD-main subdirectory](GBGAD-main/). All commands and paths below refer to that directory. After extracting this repository archive, enter the implementation directory first:
+The implementation is in the [GBGAD-main subdirectory](GBGAD-main/). All commands and paths below refer to that directory. Enter the implementation directory first:
 
 ```bash
 cd GBGAD-main
