@@ -1,0 +1,4 @@
+-r requirements.txt
+pyod==3.3.0
+pandas>=1.5
+matplotlib>=3.6
