@@ -4,10 +4,8 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import json
 import os
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -19,16 +17,24 @@ from gbgad import GBGADConfig
 
 
 DEFAULT_NOISE_LEVELS = tuple(index / 20 for index in range(11))
-DATASET_NAME_MAPPING = Path(__file__).resolve().parents[2] / "datasets" / "name_mapping.json"
+
+# RQ3 used the ADBench number in both random seeds. Keep these identifiers
+# stable regardless of the order or subset of datasets selected for a run.
+_ADBENCH_IDS = {
+    "annthyroid.npz": 2, "breastw.npz": 4, "campaign.npz": 5, "cardio.npz": 6,
+    "glass.npz": 14, "Hepatitis.npz": 15, "Ionosphere.npz": 18,
+    "Lymphography.npz": 21, "mammography.npz": 23, "mnist.npz": 24,
+    "musk.npz": 25, "PageBlocks.npz": 27, "pendigits.npz": 28, "Pima.npz": 29,
+    "satellite.npz": 30, "satimage-2.npz": 31, "shuttle.npz": 32,
+    "Stamps.npz": 37, "thyroid.npz": 38, "vowels.npz": 40, "Waveform.npz": 41,
+    "WBC.npz": 42, "WDBC.npz": 43, "wine.npz": 45,
+}
 
 
-@lru_cache(maxsize=1)
-def original_dataset_names() -> dict[str, str]:
-    with DATASET_NAME_MAPPING.open(encoding="utf-8") as stream:
-        return {
-            row["distributed_name"]: row["paper_name"]
-            for row in json.load(stream)
-        }
+def noise_seed_key(filename: str) -> str:
+    """Return the RQ3 seed identifier without changing the input or output name."""
+    number = _ADBENCH_IDS.get(filename)
+    return filename if number is None else f"{number}_{filename}"
 
 
 @dataclass(frozen=True)

@@ -75,14 +75,13 @@ def build_corruption_plan(
     max_feature_fraction: float = 0.10,
 ) -> CorruptionPlan:
     clean = np.asarray(features, dtype=np.float32)
-    # Use the original benchmark identifier to keep the paired perturbations reproducible.
-    dataset_name = corruption.original_dataset_names().get(dataset_name, dataset_name)
+    seed_key = corruption.noise_seed_key(dataset_name)
     base = corruption.build_corruption_plan(
-        clean, dataset_name=dataset_name, noise_seed=noise_seed, repeat=repeat
+        clean, dataset_name=seed_key, noise_seed=noise_seed, repeat=repeat
     )
     count = feature_count(clean.shape[1], max_feature_fraction)
     extension_seed = corruption.stable_corruption_seed(
-        noise_seed, dataset_name + "|multifeature-extension-v1", repeat
+        noise_seed, seed_key + "|multifeature-extension-v1", repeat
     )
     rng = np.random.default_rng(extension_seed)
     others = np.delete(np.arange(clean.shape[1], dtype=np.int64), base.feature_index)
@@ -201,7 +200,6 @@ def _stream_digest(handle) -> str:
 def gbgad_sources() -> list[Path]:
     return [
         Path(__file__).resolve(), Path(corruption.__file__).resolve(),
-        corruption.DATASET_NAME_MAPPING,
         ROOT / "export_gbgad_scores.py", ROOT / "experiment_data.py",
         *sorted((ROOT / "gbgad").glob("*.py")),
     ]

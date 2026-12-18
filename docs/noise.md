@@ -8,7 +8,7 @@ For a dataset with `N` samples and `D` attributes, the selected attribute count 
 
 The selected attributes, sample ordering and replacement values are fixed within a dataset/repetition. Sample sets are nested across beta. Both methods receive paired corrupted inputs. Replacement occurs **before** the model's feature standardization, and labels are used only for evaluation. The public experiment uses `q=0.10` and one repetition. Its evaluation metric is AUROC.
 
-The base noise and GBGAD model seeds are 42. The noise runners use the original benchmark filenames recorded in `datasets/name_mapping.json` when deriving corruption seeds. The files in `datasets/Classical/` use the shorter names listed in `docs/datasets.csv`.
+The base noise and GBGAD model seeds are 42. Use the filenames in `datasets/Classical/` directly (e.g., `--datasets glass`). To reproduce the RQ3 perturbations, [the shared noise code](../experiments/noise/corruption.py) includes the original ADBench number in the seed identifier for each of the 24 numbered benchmarks. For example, both runners read `glass.npz` and use `14_glass.npz` only when deriving the random seeds. For the four MVTec-AD categories and other unlisted files, the filename itself is the seed identifier.
 
 ## Dependencies
 
