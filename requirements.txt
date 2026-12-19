@@ -1,4 +1,13 @@
+# GBGAD training, evaluation, and statistical analysis
 numpy>=1.22
 scipy>=1.8
 scikit-learn>=1.1
 torch>=2.0
+
+# Neighborhood sensitivity, data analysis, and plotting
+pyod==3.3.0
+pandas>=1.5
+matplotlib>=3.6
+
+# UniCAD comparison in RQ3
+smm==0.1.5
