@@ -22,17 +22,17 @@ The main experiment and auxiliary scripts share the model, trainer, and data loa
 | `Classical_roc_scores/` | Per-sample anomaly scores for all 14 main-experiment methods |
 | `reference_results/` | Manuscript result tables |
 
-The 28 datasets comprise 24 conventional anomaly detection datasets and four MVTec-AD categories from [ADBench](https://github.com/Minqi824/ADBench). The MVTec-AD files contain the supplied 512-dimensional feature vectors. Each NPZ file contains `X`, a matrix with one sample per row, and `y`, the evaluation labels with 1 denoting an anomaly. The bundled filenames are listed in [the dataset information table](docs/datasets.csv). For the noise experiment, `datasets/name_mapping.json` links them to the original benchmark filenames used to derive the corruption seeds.
+The 28 datasets comprise 24 conventional anomaly detection datasets and four MVTec-AD categories from [ADBench](https://github.com/Minqi824/ADBench). The MVTec-AD files contain the supplied 512-dimensional feature vectors. Each NPZ file contains `X`, a matrix with one sample per row, and `y`, the evaluation labels with 1 denoting an anomaly. The [dataset inventory](docs/datasets.csv) and the `dataset` column in all reference tables use each filename without its `.npz` extension. For example, `glass` links the input `glass.npz` to the score file `glass.csv`. Match results by dataset name because row order can differ between experiments.
 
 ## Installation
 
-Use Python 3.10 and a PyTorch build appropriate for the available CPU or GPU. From the extracted `GBGAD-main` directory, install the model and auxiliary experiment dependencies.
+Use Python 3.10 and a PyTorch build appropriate for the available CPU or GPU. Install all Python dependencies once from the repository root.
 
 ```bash
-python -m pip install -r requirements-experiments.txt
+python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` lists NumPy, SciPy, scikit-learn, and PyTorch. The experiment requirements add PyOD 3.3.0 for KNN and LUNAR, plus pandas and Matplotlib for plotting. The manuscript reports Ubuntu 24.04.2 LTS, Python 3.10.20, PyTorch 2.13.0 with CUDA 13.0, an Intel Core Ultra 9 285K, 62 GiB RAM, and an NVIDIA GeForce RTX 5090 D v2.
+The shared [`requirements.txt`](requirements.txt) covers GBGAD, evaluation, auxiliary experiments, and plotting. Only the paired UniCAD training run also needs the external UniCAD source. The manuscript reports Ubuntu 24.04.2 LTS, Python 3.10.20, PyTorch 2.13.0 with CUDA 13.0, an Intel Core Ultra 9 285K, 62 GiB RAM, and an NVIDIA GeForce RTX 5090 D v2.
 
 ## Main experiment
 
@@ -92,9 +92,8 @@ python experiments/plot_k_sensitivity.py --input reference_results/RQ2 --output 
 The noise experiment reports AUROC. It selects 10% of attributes, rounded up to a whole feature, and replaces selected values for sample fractions from 0 to 0.50 in increments of 0.05. Replacement values are sampled uniformly from each selected attribute's observed range before standardization. GBGAD and UniCAD use paired corruptions. First complete the GBGAD grid, then provide its output directory to the UniCAD runner.
 
 ```bash
-python experiments/run_noise.py gbgad --device cpu
-python -m pip install -r requirements-unicad.txt
 git clone https://github.com/BabelTower/UniCAD.git external/UniCAD
+python experiments/run_noise.py gbgad --device cpu
 python experiments/run_noise.py unicad --unicad-root external/UniCAD --gbgad-reference-dir outputs/noise/gbgad/GBGAD_RUN_ID --device cpu
 python experiments/run_noise.py tables --gbgad-reference-dir outputs/noise/gbgad/GBGAD_RUN_ID --unicad-results-dir outputs/noise/unicad/UNICAD_RUN_ID
 ```
