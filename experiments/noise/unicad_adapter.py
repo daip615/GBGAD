@@ -190,7 +190,7 @@ def load_smm_class(unicad_root: Path):
     except ImportError as exc:
         raise ImportError(
             "UniCAD requires the t-Student mixture package `smm==0.1.5`. "
-            "Run `python -m pip install smm==0.1.5`, or place its source under "
+            "Run `python -m pip install -r requirements.txt` from the project root, or place its source under "
             f"{unicad_root / 'vendor'}."
         ) from exc
     if not hasattr(module, "SMM"):
