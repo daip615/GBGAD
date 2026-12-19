@@ -105,7 +105,7 @@ def pyod_version() -> str:
     except importlib.metadata.PackageNotFoundError as exc:
         raise ImportError(
             "PyOD is required for the KNN and LUNAR baselines. "
-            "Install it in the active environment with: python -m pip install pyod"
+            "Run python -m pip install -r requirements.txt from the project root."
         ) from exc
 
 

@@ -157,8 +157,8 @@ def main() -> None:
         from matplotlib.lines import Line2D
     except ImportError as exc:
         raise ImportError(
-            "Matplotlib is required for plotting. Install it with: "
-            "python -m pip install matplotlib"
+            "Matplotlib is required for plotting. "
+            "Run python -m pip install -r requirements.txt from the project root."
         ) from exc
 
     load_values = load_reference_values if args.input.is_dir() else load_complete_case_values
