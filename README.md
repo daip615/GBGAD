@@ -6,7 +6,7 @@ Peng Dai, NianZhe Wu, and Song Deng
 
 GBGAD is an unsupervised anomaly detection method that represents local regions as granular balls in an autoencoder’s latent space. A graph of neighboring balls supplies regional context for individual samples. Within-ball deviation and ball isolation complement reconstruction error in the proxy supervision used to train the scoring network.
 
-This repository provides the code, datasets, and results for anomaly detection performance (RQ1), sensitivity to neighborhood size (RQ2), and robustness to attribute noise (RQ3).
+This repository provides the code, datasets, and results for anomaly detection performance (RQ1), sensitivity to neighborhood size (RQ2), robustness to attribute noise (RQ3), and ablation studies of model components and proxy supervision.
 
 ## Dataset Information
 
@@ -20,7 +20,7 @@ Each file contains a feature matrix `X` with one row per sample and a label vect
 - [`experiment_data.py`](experiment_data.py) loads the feature matrix and evaluation labels.
 - [`export_gbgad_scores.py`](export_gbgad_scores.py) trains GBGAD and exports sample scores. [`evaluate_gmean.py`](evaluate_gmean.py) computes maximum G-mean.
 - [`experiments/`](experiments/) contains the auxiliary experiment and plotting scripts.
-- [`Classical_roc_scores/`](Classical_roc_scores/) contains the sample scores used for Figure 2. [`reference_results/`](reference_results/) contains the tables used for Figures 3–5.
+- [`Classical_roc_scores/`](Classical_roc_scores/) contains the sample scores used for Figure 2. [`reference_results/`](reference_results/) contains the tables used for Figures 3–5 and the results of both ablation studies.
 
 ## Usage Instructions
 
@@ -94,6 +94,30 @@ Reproduce Figure 5 from the supplied RQ3 tables.
 ```bash
 python experiments/plot_noise_robustness.py --gbgad-input reference_results/RQ3/GBGAD_AUROC.csv --unicad-input reference_results/RQ3/UniCAD_AUROC.csv --output outputs/noise/reference_fig5.png
 ```
+
+### Ablation Studies
+
+Both [ablation studies](docs/ablation.md) use all 28 datasets in `datasets/Classical/` and include the full GBGAD model. Each command produces three CSV tables for AUROC, AP, and maximum G-mean. The `AVG` row averages each metric over datasets with valid results for every configuration in that study.
+
+#### Model-Structure Ablation
+
+Evaluate seven combinations of the autoencoder, granular-ball modeling, and graph convolution.
+
+```bash
+python experiments/run_module_ablation.py --device cpu --seed 42
+```
+
+The script saves the `Model-Structure-*.csv` tables in `outputs/module_ablation/`.
+
+#### Proxy-Supervision Ablation
+
+Evaluate GBGAD alongside three variants that omit one or both structural terms from proxy supervision and a fourth that uses the proxy score directly for anomaly detection.
+
+```bash
+python experiments/run_proxy_ablation.py --device cpu --seed 42
+```
+
+The script saves the `Proxy-Supervision-*.csv` tables in a run-specific subdirectory of `outputs/proxy_ablation/` and prints its path at startup.
 
 ## Requirements
 
