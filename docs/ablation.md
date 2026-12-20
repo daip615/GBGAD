@@ -83,7 +83,6 @@ The direct-proxy control retains the existing 20+100 epochs of AE reconstruction
 
 - `experiments/run_proxy_ablation.py`: all five trainers/dispatch and output logic.
 - `export_gbgad_scores.py`, `experiment_data.py`, and `gbgad/`: shared implementation files.
-- `datasets/signal_ablation_format.json`: output column names and dataset order only; it contains no metric values.
 - `requirements.txt`: NumPy, SciPy, scikit-learn and PyTorch.
 
 Use Python 3.10 or a compatible environment and install requirements:
@@ -96,10 +95,10 @@ The launcher uses the shared GBGAD model and the datasets under `datasets/Classi
 
 ### Run
 
-The default command uses the datasets in `datasets/Classical/`.
+The default command uses the datasets in `datasets/Classical/` and prints the run directory under `outputs/proxy_ablation/`.
 
 ```bash
-python experiments/run_proxy_ablation.py --device cpu
+python experiments/run_proxy_ablation.py --device cpu --seed 42
 ```
 
 ```bash
@@ -130,7 +129,7 @@ All three use the same header:
 dataset,GBGAD-e_tilde,GBGAD-w/o-delta,GBGAD-w/o-eta,GBGAD-t_i,GBGAD
 ```
 
-Rows are datasets, ordered by the supplied template when identifiers match; model names are columns. Values are written to nine decimal places. **Each matrix ends with one AVG row. It uses the same common set of datasets completed by all five models. No separate average-result table is produced.** `_run/status.json` records the number and names of datasets contributing to AVG. Source files in the author's experimental-data folder are not overwritten.
+By default, each row is labeled with the dataset filename without its extension, and each column after `dataset` represents a model. The script uses the built-in column names and sorts datasets by filename. An optional `--format-template` JSON file can specify the dataset order and display names. Values are written to nine decimal places. **Each matrix ends with one AVG row. It uses the same common set of datasets completed by all five models. No separate average-result table is produced.** `_run/status.json` records the number and names of datasets contributing to AVG. Source files in the author's experimental-data folder are not overwritten.
 
 `_run/manifest.json` records settings, sources, input hashes and implementation provenance. `_run/runs.csv` records per-condition metrics, status and errors. Completed conditions are reused on an identical invocation; failed ones are retried. A changed source, input or configuration creates a new signature directory. Each method initializes its own configured seed.
 
