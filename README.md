@@ -54,7 +54,7 @@ The figures and statistical reports are saved in `outputs/roc/` and `outputs/sta
 
 ### RQ2. Sensitivity to Neighborhood Size
 
-Run the [neighborhood sensitivity experiment](docs/k_sensitivity.md) on 16 datasets at `k = 2, 5, 10, 15, 20, 50`. The plotting script reads `outputs/k_sensitivity/neighborhood_auc_dataset_mean.csv` from the completed run.
+Run the [neighborhood sensitivity experiment] on 16 datasets at `k = 2, 5, 10, 15, 20, 50`. The plotting script reads `outputs/k_sensitivity/neighborhood_auc_dataset_mean.csv` from the completed run.
 
 ```bash
 python experiments/run_k_sensitivity.py --device cpu
@@ -69,7 +69,7 @@ python experiments/plot_k_sensitivity.py --input reference_results/RQ2 --output 
 
 ### RQ3. Robustness to Attribute Noise
 
-Obtain the [UniCAD source](https://github.com/BabelTower/UniCAD) once. Run GBGAD at all 11 noise levels using the [attribute noise protocol](docs/noise.md). Keep the same Python environment for both methods.
+Obtain the [UniCAD source](https://github.com/BabelTower/UniCAD) once. Run GBGAD at all 11 noise levels using the [attribute noise protocol]. Keep the same Python environment for both methods.
 
 ```bash
 git clone https://github.com/BabelTower/UniCAD.git external/UniCAD
