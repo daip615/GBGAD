@@ -97,7 +97,7 @@ python experiments/plot_noise_robustness.py --gbgad-input reference_results/RQ3/
 
 ### Ablation Studies
 
-Both [ablation studies](docs/ablation.md) use all 28 datasets in `datasets/Classical/` and include the full GBGAD model. Each command produces three CSV tables for AUROC, AP, and maximum G-mean. The `AVG` row averages each metric over datasets with valid results for every configuration in that study.
+Both ablation studies use all 28 datasets in `datasets/Classical/` and include the full GBGAD model. Each command produces three CSV tables for AUROC, AP, and maximum G-mean. The `AVG` row averages each metric over datasets with valid results for every configuration in that study.
 
 #### Model-Structure Ablation
 
